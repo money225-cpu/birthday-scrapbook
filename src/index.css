@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-caveat {
+    font-family: 'Caveat', cursive;
+  }
+  .font-shortstack {
+    font-family: 'Short Stack', cursive;
+  }
+  .font-indie {
+    font-family: 'Indie Flower', cursive;
+  }
+  .font-itim {
+    font-family: 'Itim', cursive;
+  }
+  .font-patrick {
+    font-family: 'Patrick Hand', cursive;
+  }
+}
+
+/* Custom Gingham/Checker CSS pattern fallback if image is loading */
+.bg-gingham-pattern {
+  background-color: #fcfbf5;
+  background-image: 
+    linear-gradient(90deg, rgba(162, 203, 237, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(162, 203, 237, 0.35) 50%, transparent 50%);
+  background-size: 60px 60px;
+}
+
+/* Cute hand-drawn sketchy border style */
+.border-sketchy {
+  border-style: solid;
+  border-width: 3px;
+  border-color: #3b82f6;
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+}
+
+/* Paper / tape / polaroid styling */
+.tape-top {
+  position: relative;
+}
+.tape-top::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 70px;
+  height: 22px;
+  background-color: rgba(235, 230, 210, 0.75);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-left: 2px dashed rgba(200,190,170,0.5);
+  border-right: 2px dashed rgba(200,190,170,0.5);
+  z-index: 10;
+}
+
+.tape-corner-left::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -12px;
+  transform: rotate(-35deg);
+  width: 50px;
+  height: 18px;
+  background-color: rgba(235, 230, 210, 0.7);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.tape-corner-right::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  transform: rotate(35deg);
+  width: 50px;
+  height: 18px;
+  background-color: rgba(235, 230, 210, 0.7);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+/* Candle flame flickering animation */
+@keyframes flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 6px rgba(255, 180, 50, 0.9));
+  }
+  25% {
+    transform: scale(1.08, 0.95) rotate(2deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 9px rgba(255, 200, 80, 1));
+  }
+  50% {
+    transform: scale(0.95, 1.05) rotate(-2deg);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 5px rgba(255, 160, 40, 0.8));
+  }
+  75% {
+    transform: scale(1.05, 1.02) rotate(1deg);
+    opacity: 0.98;
+    filter: drop-shadow(0 0 8px rgba(255, 210, 90, 0.95));
+  }
+}
+
+.animate-flame {
+  animation: flicker 1.2s infinite ease-in-out alternate;
+  transform-origin: bottom center;
+}
+
+/* Smoke rising animation when candle is blown out */
+@keyframes smoke-rise {
+  0% {
+    opacity: 0.8;
+    transform: translateY(0) scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-20px) scale(1.2) rotate(15deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-40px) scale(1.8) rotate(-10deg);
+  }
+}
+
+.animate-smoke {
+  animation: smoke-rise 2s forwards ease-out;
+}
+
+/* Vinyl spinning animation */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+/* Wiggle animation for cute interactive elements */
+@keyframes gentle-wiggle {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.hover-wiggle:hover {
+  animation: gentle-wiggle 0.5s ease-in-out infinite alternate;
+}
+
